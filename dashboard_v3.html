@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klarity CX — Support Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --orange:#E8612C;--orange-light:#F4845F;--orange-dim:#fdf0ea;--orange-mid:#f9d4c4;
+  --bg:#f7f5f2;--surface:#fff;--surface2:#f0ede8;
+  --header:#1a1a1a;--border:#e4e0da;--border-dark:#d0cbc3;
+  --text:#1c1c1c;--text2:#5a5450;--text3:#999490;
+  --font:'DM Sans',system-ui,sans-serif;--radius:10px;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+button{font-family:var(--font);cursor:pointer}
+input{font-family:var(--font)}
+a{color:var(--orange);text-decoration:none}
+a:hover{text-decoration:underline}
+.view{display:none}.view.active{display:block}
+
+/* HEADER */
+.hdr{background:var(--header);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.hdr-brand{display:flex;align-items:center;gap:10px}
+.hdr-logo{width:28px;height:28px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.hdr-logo svg{width:16px;height:16px}
+.hdr-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.hdr-sep{width:1px;height:18px;background:#3a3a3a;margin:0 12px}
+.hdr-subtitle{font-size:13px;color:#888}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.range-group{display:flex;gap:3px;background:#2a2a2a;border-radius:7px;padding:3px}
+.range-btn{padding:5px 14px;border:none;border-radius:5px;font-size:12px;font-weight:600;color:#888;background:transparent;transition:all .15s}
+.range-btn.active,.range-btn:hover{background:var(--orange);color:#fff}
+.hdr-reconfig{padding:6px 14px;border:1px solid #3a3a3a;border-radius:6px;font-size:12px;font-weight:500;color:#aaa;background:transparent;transition:all .15s}
+.hdr-reconfig:hover{border-color:#666;color:#fff}
+.hdr-meta{font-size:11px;color:#555;white-space:nowrap}
+
+/* CONFIG */
+.config-page{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.config-main{flex:1;display:flex;align-items:center;justify-content:center;padding:60px 24px}
+.config-card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.config-card-head{background:var(--header);padding:28px 32px 24px}
+.config-card-head h1{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.config-card-head p{font-size:13px;color:#888;line-height:1.5}
+.config-card-body{padding:28px 32px}
+.proxy-notice{background:#f0faf4;border:1px solid #a8dab5;border-left:3px solid #2d9e5f;border-radius:8px;padding:12px 14px;margin-bottom:24px}
+.proxy-notice-title{font-size:12px;font-weight:700;color:#1a5c3a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.proxy-notice-body{font-size:12px;color:#245c3a;line-height:1.6}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
+.field input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,97,44,.12)}
+.field input::placeholder{color:#bbb}
+.field-hint{font-size:11px;color:var(--text3);margin-top:5px;line-height:1.4}
+.btn-row{display:flex;gap:10px;margin-top:24px}
+.btn-test{flex:1;padding:11px 16px;border:1px solid var(--border-dark);border-radius:8px;font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);transition:all .15s}
+.btn-test:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-dim)}
+.btn-connect{flex:2;padding:11px 16px;border:none;border-radius:8px;font-size:14px;font-weight:700;color:#fff;background:var(--orange);transition:all .15s}
+.btn-connect:hover{background:var(--orange-light)}
+.conn-status{margin-top:12px;padding:10px 13px;border-radius:8px;font-size:12px;font-weight:500;display:none;align-items:center;gap:8px;line-height:1.4}
+.conn-status.ok{background:#f0faf4;border:1px solid #a8dab5;color:#2d6a4f;display:flex}
+.conn-status.err{background:#fff4f2;border:1px solid #f5c2b8;color:#c0392b;display:flex}
+.conn-status.info{background:#f0f4ff;border:1px solid #bdd0f5;color:#1a4db5;display:flex}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* LOADING */
+.loading-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg)}
+.loading-spinner{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--text2);font-weight:500}
+.loading-sub{font-size:12px;color:var(--text3);margin-top:-10px}
+.loading-bar-wrap{width:280px;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.loading-bar{height:100%;background:var(--orange);border-radius:2px;width:0%;transition:width .4s ease}
+
+/* ERROR */
+.error-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 24px}
+.error-card{max-width:560px;width:100%;background:var(--surface);border:1px solid #f5c2b8;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.error-card-head{background:#fff4f2;padding:20px 24px;border-bottom:1px solid #f5c2b8;display:flex;align-items:center;gap:12px}
+.error-icon{width:36px;height:36px;background:#fce4e0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:18px;flex-shrink:0}
+.error-card-head h2{font-size:16px;font-weight:700;color:#c0392b}
+.error-card-head p{font-size:12px;color:#aa3020;margin-top:2px}
+.error-card-body{padding:20px 24px}
+.error-raw{background:#fff4f2;border:1px solid #f5c2b8;border-radius:6px;padding:12px 14px;font-family:'Courier New',monospace;font-size:11px;color:#9a2820;white-space:pre-wrap;word-break:break-all;max-height:180px;overflow-y:auto;margin-bottom:16px}
+.btn-reconfig{width:100%;padding:11px;border:none;border-radius:8px;font-size:13px;font-weight:700;color:#fff;background:var(--orange)}
+
+/* DASHBOARD */
+.dash-page{background:var(--bg);min-height:calc(100vh - 56px)}
+.dash-body{max-width:1400px;margin:0 auto;padding:28px 32px 60px}
+.section{margin-bottom:28px}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.02em;margin-bottom:16px}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.stat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.stat-val{font-size:38px;font-weight:700;color:var(--orange);letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+.stat-unit{font-size:20px;font-weight:500;color:var(--orange-light)}
+.stat-sub{font-size:11px;color:var(--text3)}
+
+/* TABLES shared */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.tbl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tbl-card-head{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tbl-card-head h3{font-size:13px;font-weight:700;color:var(--text)}
+.tbl-total-badge{font-size:11px;font-weight:700;background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-mid);padding:3px 9px;border-radius:20px}
+
+/* WEEKLY METRICS TABLE */
+table.metrics-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.metrics-tbl thead tr{background:var(--orange)}
+table.metrics-tbl thead th{padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+table.metrics-tbl thead th:not(:first-child){text-align:right}
+table.metrics-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.metrics-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.metrics-tbl tbody tr:last-child{background:var(--orange-dim);font-weight:700}
+table.metrics-tbl tbody td{padding:9px 14px;color:var(--text);border-bottom:1px solid var(--border)}
+table.metrics-tbl tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+table.metrics-tbl tbody tr:last-child td{color:var(--orange)}
+table.metrics-tbl tfoot td{padding:8px 14px;font-size:11px;color:var(--text3);border-top:1px solid var(--border-dark)}
+.td-channel{display:flex;align-items:center;gap:7px}
+.ch-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.num-open{color:#d97706}.num-closed{color:#16a34a}.num-total{color:var(--text);font-weight:600}
+
+/* PERFORMANCE TABLE */
+table.perf-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.perf-tbl thead tr{background:var(--orange)}
+table.perf-tbl thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+table.perf-tbl thead th:not(:first-child){text-align:right}
+table.perf-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.perf-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.perf-tbl tbody tr:hover{background:var(--orange-dim)}
+table.perf-tbl tbody td{padding:10px 14px;color:var(--text);border-bottom:1px solid var(--border);vertical-align:middle}
+table.perf-tbl tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.sub-pill{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600;background:var(--orange-dim);color:var(--orange);white-space:nowrap}
+.time-val{font-weight:600;color:var(--text)}
+.time-val.fast{color:#16a34a}.time-val.med{color:#d97706}.time-val.slow{color:#c0392b}
+.count-badge{display:inline-block;min-width:28px;text-align:center;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;background:var(--surface2);color:var(--text2)}
+
+/* CHART CARD */
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+.chart-card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.chart-card-head h3{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.chart-meta{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* TOP ISSUES TABLE */
+table.issues-tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.issues-tbl thead tr{background:var(--orange)}
+table.issues-tbl thead th{padding:9px 12px;font-size:10px;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase;text-align:right;white-space:nowrap}
+table.issues-tbl thead th:first-child{text-align:left;min-width:200px}
+table.issues-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.issues-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.issues-tbl tbody tr:hover{background:var(--orange-dim)}
+table.issues-tbl tbody td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+table.issues-tbl tbody td:first-child{text-align:left;font-weight:500}
+.cell-count{display:inline-block;min-width:24px;text-align:center;padding:2px 6px;border-radius:4px;font-weight:600;font-size:12px}
+.cell-0{color:var(--text3)}.cell-low{background:#fff8e6;color:#b45309}.cell-mid{background:#fde8d8;color:#c0392b}.cell-high{background:#f9d0be;color:#9b1010;font-weight:700}
+
+/* TICKET LINK */
+.tkt-link{color:var(--orange);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.tkt-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<div id="viewConfig" class="view active">
+  <div class="config-page">
+    <div class="hdr">
+      <div class="hdr-brand">
+        <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+        <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+        <span class="hdr-subtitle">CX Support Report</span>
+      </div>
+    </div>
+    <div class="config-main">
+      <div class="config-card">
+        <div class="config-card-head">
+          <h1>Connect to Zendesk</h1>
+          <p>Proxy mode — all API calls are server-side. Your token never leaves your machine.</p>
+        </div>
+        <div class="config-card-body">
+          <div class="proxy-notice">
+            <div class="proxy-notice-title">Proxy Mode Active</div>
+            <div class="proxy-notice-body">Fetches from 3 views: <strong>AI Bot</strong>, <strong>Live Chat</strong>, <strong>Architect Emails</strong>. All requests go through localhost:8080/zd-proxy.</div>
+          </div>
+          <div class="field">
+            <label>Zendesk Subdomain</label>
+            <input id="cfgSubdomain" type="text" placeholder="klaritylaw" autocomplete="off" spellcheck="false">
+            <div class="field-hint">Without .zendesk.com — e.g. <strong>klaritylaw</strong></div>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="cfgEmail" type="email" placeholder="ranjit@klarity.ai" autocomplete="off">
+            <div class="field-hint">Your Zendesk account email — no /token suffix needed</div>
+          </div>
+          <div class="field">
+            <label>API Token</label>
+            <input id="cfgToken" type="password" placeholder="Your Zendesk API token" autocomplete="off">
+          </div>
+          <div class="btn-row">
+            <button class="btn-test" onclick="testConn()">Test Connection</button>
+            <button class="btn-connect" onclick="startGen()">Connect &amp; Generate Report →</button>
+          </div>
+          <div id="cfgStatus" class="conn-status"><div class="conn-dot"></div><span id="cfgStatusText"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="viewLoading" class="view">
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+      <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+      <span class="hdr-subtitle">Fetching data…</span>
+    </div>
+  </div>
+  <div class="loading-page">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Connecting to Zendesk</div>
+    <div class="loading-sub" id="loadingSub">Please wait…</div>
+    <div class="loading-bar-wrap"><div class="loading-bar" id="loadingBar"></div></div>
+  </div>
+</div>
+
+<!-- ERROR -->
+<div id="viewError" class="view">
+  <div class="error-page">
+    <div class="error-card">
+      <div class="error-card-head">
+        <div class="error-icon">!</div>
+        <div><h2>Connection Failed</h2><p id="errTitle">Unable to reach Zendesk API</p></div>
+      </div>
+      <div class="error-card-body">
+        <div class="error-raw" id="errRaw"></div>
+        <button class="btn-reconfig" onclick="showView('viewConfig')">← Reconfigure Credentials</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="viewDash" class="view">
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+      <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+      <span class="hdr-subtitle">CX Support Report</span>
+    </div>
+    <div class="hdr-right">
+      <div class="range-group">
+        <button class="range-btn" data-days="7"  onclick="changeRange(7)">7d</button>
+        <button class="range-btn active" data-days="14" onclick="changeRange(14)">14d</button>
+        <button class="range-btn" data-days="30" onclick="changeRange(30)">30d</button>
+      </div>
+      <span class="hdr-meta" id="hdrMeta"></span>
+      <button class="hdr-reconfig" onclick="showView('viewConfig')">Reconfigure</button>
+    </div>
+  </div>
+  <div class="dash-page"><div class="dash-body" id="dashBody"></div></div>
+</div>
+
+<script>
+'use strict';
+
+const S = { days: 14, allTickets: [], subdomain: '', chart: null };
+const VIEWS = {
+  ai_bot:    '25251640968348',
+  live_chat: '23607369574812',
+  architect: '24101684048412',
+};
+const KLARITY_DOMAINS = ['klarity.ai', 'klaritylaw.com'];
+
+// ── UI helpers ─────────────────────────────────────────────────────────────
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setStatus(type, msg) {
+  const el = document.getElementById('cfgStatus');
+  el.className = 'conn-status ' + type;
+  document.getElementById('cfgStatusText').textContent = msg;
+}
+function setLoad(t, s, p) {
+  document.getElementById('loadingText').textContent = t;
+  document.getElementById('loadingSub').textContent  = s;
+  document.getElementById('loadingBar').style.width  = p + '%';
+}
+function getCreds() {
+  return {
+    subdomain: document.getElementById('cfgSubdomain').value.trim().replace(/\.zendesk\.com.*$/, ''),
+    email:     document.getElementById('cfgEmail').value.trim(),
+    token:     document.getElementById('cfgToken').value.trim(),
+  };
+}
+async function saveCreds() {
+  const c = getCreds();
+  await fetch('/set-creds', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(c) });
+  S.subdomain = c.subdomain;
+}
+async function proxyGet(path) {
+  const r = await fetch('/zd-proxy?path=' + encodeURIComponent(path));
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.proxy_error || d.description || d.error || 'HTTP ' + r.status);
+  return d;
+}
+
+// ── Test / Connect ─────────────────────────────────────────────────────────
+async function testConn() {
+  const c = getCreds();
+  if (!c.subdomain || !c.email || !c.token) { setStatus('err','Fill in all three fields.'); return; }
+  setStatus('info','Testing connection via proxy…');
+  try {
+    await saveCreds();
+    const d = await proxyGet('/api/v2/tickets/count.json');
+    setStatus('ok', `✓ Connected — ${Number(d.count?.value ?? 0).toLocaleString()} total tickets in account`);
+  } catch(e) { setStatus('err', e.message); }
+}
+async function startGen() {
+  const c = getCreds();
+  if (!c.subdomain || !c.email || !c.token) { setStatus('err','Fill in all three fields.'); return; }
+  showView('viewLoading');
+  try {
+    await saveCreds();
+    await fetchAllData();
+    renderDash();
+    showView('viewDash');
+  } catch(e) {
+    document.getElementById('errTitle').textContent = e.message.slice(0,120);
+    document.getElementById('errRaw').textContent   = e.stack || e.message;
+    showView('viewError');
+  }
+}
+async function changeRange(days) {
+  S.days = days;
+  document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', +b.dataset.days===days));
+  renderDash(); // client-side re-filter — no re-fetch needed
+}
+
+// ── Data fetching ──────────────────────────────────────────────────────────
+async function fetchAllData() {
+  S.allTickets = [];
+  const seen   = new Set();
+
+  // 1. Fetch each view with ?include=users  ← FIX: gets requester emails via sideloading
+  const entries = Object.entries(VIEWS);
+  for (let vi = 0; vi < entries.length; vi++) {
+    const [viewKey, viewId] = entries[vi];
+    let path = `/api/v2/views/${viewId}/tickets.json?include=users&per_page=100`;
+    let page = 1;
+
+    while (path) {
+      setLoad(
+        `Fetching ${viewKey.replace('_',' ')} view (${S.allTickets.length} so far)`,
+        `View ${vi+1}/${entries.length} · Page ${page}`,
+        5 + vi * 15 + Math.min(10, page)
+      );
+      const d = await proxyGet(path);
+
+      // Build user lookup from sideloaded users array
+      const userEmail = {};
+      (d.users || []).forEach(u => { userEmail[u.id] = (u.email || '').toLowerCase(); });
+
+      (d.tickets || []).forEach(t => {
+        if (seen.has(t.id)) return;
+        seen.add(t.id);
+        // Resolve requester email: sideloaded user > via.source.from.address
+        const _req_email = userEmail[t.requester_id]
+          || (t.via?.source?.from?.address || '').toLowerCase();
+        S.allTickets.push({ ...t, _view: viewKey, _req_email });
+      });
+
+      path = null;
+      if (d.next_page) {
+        try { const u = new URL(d.next_page); path = u.pathname + u.search; page++; }
+        catch(_) {}
+      }
+    }
+  }
+
+  // 2. Search for solved/closed tickets in last 30 days
+  // CRITICAL: Views only show currently-open/pending tickets — resolved tickets
+  // disappear from views. This search fills in the historical weeks.
+  const since30 = new Date();
+  since30.setDate(since30.getDate() - 30);
+  const since30Str = since30.toISOString().slice(0,10);
+
+  for (const status of ['solved', 'closed']) {
+    let path = `/api/v2/search.json?query=${encodeURIComponent('type:ticket status:'+status+' created>='+since30Str)}&per_page=100`;
+    let page = 1;
+    while (path && page <= 15) {
+      setLoad(
+        `Fetching historical ${status} tickets (${S.allTickets.length} total so far)`,
+        `Page ${page} — filling previous weeks`,
+        55 + (status==='closed'?15:0) + Math.min(10,page)
+      );
+      const d = await proxyGet(path);
+      (d.results || [])
+        .filter(t => t.id && (t.result_type==='ticket' || t.status))
+        .forEach(t => {
+          if (seen.has(t.id)) return;
+          seen.add(t.id);
+          // Categorise by channel signals since we don't have view ID for search results
+          const ch   = (t.via?.channel || '').toLowerCase();
+          const subj = (t.subject || '').toLowerCase();
+          const tags = (t.tags || []).join(' ').toLowerCase();
+          let _view = 'architect';
+          if (ch==='chat' || tags.includes('live_chat') || tags.includes('livechat')) {
+            _view = 'live_chat';
+          } else if (tags.includes('ai_agent') || tags.includes('ai_bot') ||
+                     /conversation with web user/i.test(subj)) {
+            _view = 'ai_bot';
+          }
+          const _req_email = (t.via?.source?.from?.address || '').toLowerCase();
+          S.allTickets.push({ ...t, _view, _req_email });
+        });
+
+      path = null;
+      if (d.next_page) {
+        try { const u = new URL(d.next_page); path = u.pathname + u.search; page++; }
+        catch(_) {}
+      }
+    }
+  }
+
+  setLoad('Processing', `${S.allTickets.length} tickets total (open + resolved)`, 97);
+  await new Promise(r => setTimeout(r, 200));
+}
+
+// ── Ticket classification ──────────────────────────────────────────────────
+
+function isKlarityDomain(email) {
+  if (!email) return false;
+  const domain = (email.split('@')[1] || '').toLowerCase();
+  return KLARITY_DOMAINS.some(d => domain.endsWith(d));
+}
+
+// FIX: uses t._req_email which is now reliably set from sideloaded user data
+function isFailedOps(t) {
+  const subj = (t.subject || '').toLowerCase();
+  const email = t._req_email || '';
+  // Subject must start with "Error running operation" (case-insensitive)
+  // AND requester must be architect@klarity.ai
+  return subj.startsWith('error running operation') && email === 'architect@klarity.ai';
+}
+
+// FIX: uses t._req_email for domain check — previously failed because
+// Zendesk view API only returns requester_id, not requester.email
+function isInternal(t) {
+  const subj  = (t.subject || '').toLowerCase();
+  const ch    = (t.via?.channel || '').toLowerCase();
+  const email = t._req_email || '';
+  const tags  = (t.tags || []).join(' ').toLowerCase();
+  if (tags.includes('internal')) return true;
+  if (/work request|has placed a work request/i.test(subj)) return true;
+  // API channel + Klarity domain = Request Hub (internal)
+  if (ch === 'api' && isKlarityDomain(email)) return true;
+  return false;
+}
+
+function custChannel(t) {
+  if (t._view === 'ai_bot')    return 'AI Bot';
+  if (t._view === 'live_chat') return 'Live Chat';
+  if (isFailedOps(t))          return 'Failed Ops';
+  return 'Email';
+}
+
+function intChannel(t) {
+  const ch = (t.via?.channel || '').toLowerCase();
+  if (ch === 'api') return 'Request Hub';
+  if (t._view === 'ai_bot') return 'AI Bot';
+  return 'Email';
+}
+
+// ── Sub-issue categories ───────────────────────────────────────────────────
+const SUB_ISSUES = [
+  { n:'Architect Run Failure',     re:/^error running operation|architect.*(run|fail)|run failure/i },
+  { n:'Unable to Login',           re:/unable to (log.?in|access|sign.?in)|login error|access issue|sso.*error/i },
+  { n:'Token \/ Time Limits',      re:/token.*limit|time limit|update.*ai.*limit/i },
+  { n:'Concurrent Op Failure',     re:/concurrent|simultaneous.*op|multiple.*run/i },
+  { n:'Timeouts & Flow Errors',    re:/timeout|flow run error|timed out|operation.*timeout/i },
+  { n:'Screenshot \/ Image Errors',re:/screenshot|image.*(placement|extract|error)/i },
+  { n:'AI Editor \/ Companion',    re:/ai (editor|companion)|companion.*(limit|incor)/i },
+  { n:'Endless Login Loop',        re:/loop|auto.?logout|login.*loop/i },
+  { n:'Backend Maintenance',       re:/backend.*maintenance/i },
+  { n:'Feedback',                  re:/^feedback|conversation with|feature request/i },
+];
+function subIssue(t) {
+  const s = (t.subject || '') + ' ' + (t.tags || []).join(' ');
+  for (const si of SUB_ISSUES) if (si.re.test(s)) return si.n;
+  return 'Others';
+}
+
+// ── Resolution time ────────────────────────────────────────────────────────
+function resHours(t) {
+  if (!t.created_at) return null;
+  const c = new Date(t.created_at).getTime();
+  let r = null;
+  if (t.solved_at) r = new Date(t.solved_at).getTime();
+  else if ((t.status==='closed'||t.status==='solved') && t.updated_at)
+    r = new Date(t.updated_at).getTime();
+  if (!r) return null;
+  const h = (r - c) / 3600000;
+  return h > 0 ? h : null;
+}
+const medianOf = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+const avgOf    = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const p90Of    = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.min(Math.floor(s.length*.9),s.length-1)]; };
+function fmtH(v) {
+  if (v===null||isNaN(v)) return '—';
+  if (v<1)  return Math.round(v*60)+'m';
+  if (v<24) return v.toFixed(1)+'h';
+  return (v/24).toFixed(1)+'d';
+}
+function tCls(v) { return v===null?'':v<4?'fast':v<48?'med':'slow'; }
+
+// ── Week buckets ───────────────────────────────────────────────────────────
+function mondayOf(d) {
+  const dt = new Date(d);
+  dt.setHours(0,0,0,0);
+  const day = dt.getDay(); // 0=Sun
+  dt.setDate(dt.getDate() + (day===0 ? -6 : 1 - day));
+  return dt;
+}
+// FIX: always exactly 4 Mon-Sun buckets, ending with current week
+// Label: "23 Feb – 1 Mar"
+function getLast4Weeks() {
+  const thisMonday = mondayOf(new Date());
+  const D = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+  return Array.from({length:4}, (_,i) => {
+    const start = new Date(thisMonday);
+    start.setDate(start.getDate() - (3-i) * 7);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 7);
+    const sun = new Date(end);
+    sun.setDate(sun.getDate() - 1);
+    return { start, end, label:`${D(start)} – ${D(sun)}` };
+  });
+}
+// For WoW chart: Mon-Sun buckets across the selected date range
+function getWoWBuckets(days) {
+  const now = new Date();
+  const since = new Date(now); since.setDate(since.getDate() - days);
+  const D = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+  const buckets = [];
+  let ws = mondayOf(since);
+  while (ws < now) {
+    const we = new Date(ws); we.setDate(we.getDate() + 7);
+    const sun = new Date(we); sun.setDate(sun.getDate() - 1);
+    buckets.push({ start: new Date(ws), end: we, label:`${D(ws)} – ${D(sun)}` });
+    ws = new Date(we);
+  }
+  return buckets;
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function renderDash() {
+  const now = new Date();
+  const since = new Date(now); since.setDate(since.getDate() - S.days);
+
+  const T = S.allTickets.filter(t => {
+    const d = new Date(t.created_at);
+    return d >= since && d <= now;
+  });
+
+  const fmt = d => d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  document.getElementById('hdrMeta').textContent = `${fmt(since)} – ${fmt(now)}  ·  ${T.length} tickets`;
+
+  const open    = T.filter(t => t.status==='open'||t.status==='new');
+  const solved  = T.filter(t => t.status==='solved'||t.status==='closed');
+  const pending = T.filter(t => t.status==='pending');
+  const rr      = T.length ? Math.round(solved.length/T.length*100) : 0;
+
+  const custT = T.filter(t => !isInternal(t) && !isFailedOps(t));
+  const intT  = T.filter(t =>  isInternal(t));
+  const fopsT = T.filter(t =>  isFailedOps(t));
+
+  const CH_COLORS = {
+    'AI Bot':      '#6366f1',
+    'Live Chat':   '#0ea5e9',
+    'Email':       '#10b981',
+    'Request Hub': '#f59e0b',
+    'Failed Ops':  '#ef4444',
+  };
+
+  const mkRow = (tickets, ch) => ({
+    ch,
+    o:   tickets.filter(t => t.status==='open'||t.status==='new').length,
+    cl:  tickets.filter(t => t.status==='closed'||t.status==='solved').length,
+    tot: tickets.length,
+  });
+
+  const CUST_CH = ['AI Bot','Live Chat','Email','Failed Ops'];
+  const INT_CH  = ['Request Hub','AI Bot','Email'];
+
+  const cRows = CUST_CH.map(ch =>
+    ch==='Failed Ops' ? mkRow(fopsT, ch) : mkRow(custT.filter(t => custChannel(t)===ch), ch)
+  );
+  const iRows = INT_CH.map(ch => mkRow(intT.filter(t => intChannel(t)===ch), ch));
+  const cTot  = { o:cRows.reduce((a,r)=>a+r.o,0), cl:cRows.reduce((a,r)=>a+r.cl,0), tot:cRows.reduce((a,r)=>a+r.tot,0) };
+  const iTot  = { o:iRows.reduce((a,r)=>a+r.o,0), cl:iRows.reduce((a,r)=>a+r.cl,0), tot:iRows.reduce((a,r)=>a+r.tot,0) };
+
+  // Performance — last 4 weeks fixed
+  const last4 = getLast4Weeks();
+  const perf4Start = last4[0].start;
+  const perfT = S.allTickets.filter(t => new Date(t.created_at) >= perf4Start);
+  const siMap = {};
+  perfT.forEach(t => { const k = subIssue(t); (siMap[k]=siMap[k]||[]).push(t); });
+  const perfRows = Object.entries(siMap).map(([k, list]) => {
+    const times = list.map(t => resHours(t)).filter(v => v!==null);
+    return { k, n:list.length, med:medianOf(times), avg:avgOf(times), p90:p90Of(times) };
+  }).sort((a,b) => b.n - a.n);
+
+  // WoW chart
+  const wowBuckets = getWoWBuckets(S.days);
+  const wowCounts  = wowBuckets.map(b => T.filter(t => {
+    const d = new Date(t.created_at); return d >= b.start && d < b.end;
+  }).length);
+
+  // Top issues — exactly last 4 Mon-Sun weeks
+  const allSI = [...new Set(perfT.map(t => subIssue(t)))];
+  const issueMatrix = allSI.map(si => ({
+    si,
+    tot: perfT.filter(t => subIssue(t)===si).length,
+    wk:  last4.map(b => perfT.filter(t => {
+      const d = new Date(t.created_at);
+      return subIssue(t)===si && d>=b.start && d<b.end;
+    }).length),
+  })).sort((a,b) => b.tot - a.tot);
+
+  // ── Render helpers ──────────────────────────────────────────────────────
+  const sc = (lbl,val,unit,sub) =>
+    `<div class="stat-card"><div class="stat-label">${lbl}</div>
+     <div class="stat-val">${val}${unit?`<span class="stat-unit">${unit}</span>`:''}</div>
+     <div class="stat-sub">${sub}</div></div>`;
+
+  const chRow = r =>
+    `<tr><td><div class="td-channel">
+       <div class="ch-dot" style="background:${CH_COLORS[r.ch]||'#999'}"></div>${r.ch}
+     </div></td>
+     <td class="num-open">${r.o}</td>
+     <td class="num-closed">${r.cl}</td>
+     <td class="num-total">${r.tot}</td></tr>`;
+
+  const totRow = t =>
+    `<tr style="background:var(--orange-dim);font-weight:700">
+     <td>TOTAL</td>
+     <td class="num-open">${t.o}</td>
+     <td class="num-closed">${t.cl}</td>
+     <td class="num-total">${t.tot}</td></tr>`;
+
+  // ── Build DOM ───────────────────────────────────────────────────────────
+  document.getElementById('dashBody').innerHTML = `
+
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <div class="section-title">Support Summary — Last ${S.days} days</div>
+    <div class="stats-grid">
+      ${sc('Tickets Received', T.length, '', `${fmt(since)} – today`)}
+      ${sc('Open', open.length, '', `${pending.length} pending`)}
+      ${sc('Solved / Closed', solved.length, '', `of ${T.length} received`)}
+      ${sc('Resolution Rate', rr, '%', `${solved.length} resolved`)}
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Ticket Breakdown</div>
+    <div class="section-title">Weekly Metrics by Channel</div>
+    <div class="two-col">
+      <div class="tbl-card">
+        <div class="tbl-card-head"><h3>Customer Raised Tickets</h3><span class="tbl-total-badge">${cTot.tot} total</span></div>
+        <table class="metrics-tbl">
+          <thead><tr><th>Channel</th><th>Open</th><th>Closed</th><th>Total</th></tr></thead>
+          <tbody>${cRows.map(chRow).join('')}${totRow(cTot)}</tbody>
+          <tfoot><tr><td colspan="4">AI Bot · Live Chat · Architect views. Failed Ops = "Error running operation" + architect@klarity.ai</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="tbl-card">
+        <div class="tbl-card-head"><h3>Internal Teams</h3><span class="tbl-total-badge">${iTot.tot} total</span></div>
+        <table class="metrics-tbl">
+          <thead><tr><th>Channel</th><th>Open</th><th>Closed</th><th>Total</th></tr></thead>
+          <tbody>${iRows.map(chRow).join('')}${totRow(iTot)}</tbody>
+          <tfoot><tr><td colspan="4">Request Hub = API channel + Klarity domain · "work request" subject · internal tag</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Performance — Last 4 Weeks (${last4[0].label.split('–')[0].trim()} → today)</div>
+    <div class="section-title">Support Performance by Sub Issue Type</div>
+    <div class="tbl-card">
+      <div class="tbl-card-head">
+        <h3>Resolution Time by Sub Issue</h3>
+        <span class="tbl-total-badge">${perfT.length} tickets · ${perfRows.length} sub-issues</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="perf-tbl">
+          <thead><tr>
+            <th style="min-width:220px">Sub Issue Type</th>
+            <th>Ticket Count</th>
+            <th>Median Hours</th>
+            <th>Average Hours</th>
+            <th>P90 Hours</th>
+          </tr></thead>
+          <tbody>${perfRows.map(r => `
+            <tr>
+              <td><span class="sub-pill">${r.k}</span></td>
+              <td><span class="count-badge">${r.n}</span></td>
+              <td><span class="time-val ${tCls(r.med)}">${fmtH(r.med)}</span></td>
+              <td><span class="time-val ${tCls(r.avg)}">${fmtH(r.avg)}</span></td>
+              <td><span class="time-val ${tCls(r.p90)}">${fmtH(r.p90)}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--border)">
+        <span style="font-size:11px;color:var(--text3)">
+          Fixed 4-week window: ${last4[0].label} through ${last4[3].label}. &nbsp;
+          Resolution = solved_at − created_at. &nbsp;
+          🟢 &lt;4h &nbsp; 🟡 4–48h &nbsp; 🔴 &gt;48h
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Trends</div>
+    <div class="section-title">Week-over-Week Ticket Volume (Mon–Sun)</div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <div>
+          <h3>Tickets per Week</h3>
+          <div class="chart-meta">${S.days}-day range · ${wowBuckets.length} week${wowBuckets.length!==1?'s':''} · ${T.length} tickets</div>
+        </div>
+      </div>
+      <div style="position:relative;height:260px"><canvas id="wowChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Issue Intelligence — Last 4 Weeks (Mon–Sun)</div>
+    <div class="section-title">Top Issues by Week</div>
+    <div class="tbl-card">
+      <div class="tbl-card-head">
+        <h3>Sub Issue Type × Week</h3>
+        <span class="tbl-total-badge">${issueMatrix.length} issue types · 4 weeks</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="issues-tbl">
+          <thead><tr>
+            <th>Sub Issue Type</th>
+            ${last4.map(b => `<th>${b.label}</th>`).join('')}
+            <th>Total</th>
+          </tr></thead>
+          <tbody>${issueMatrix.map(row => `
+            <tr>
+              <td>${row.si}</td>
+              ${row.wk.map(n => `<td><span class="cell-count ${n===0?'cell-0':n<=2?'cell-low':n<=5?'cell-mid':'cell-high'}">${n||'—'}</span></td>`).join('')}
+              <td><strong>${row.tot}</strong></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--border)">
+        <span style="font-size:11px;color:var(--text3)">
+          Weeks run Mon–Sun. Current week ${last4[3].label} is partial.&nbsp;
+          <span style="background:#fff8e6;color:#b45309;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">1–2</span>
+          <span style="background:#fde8d8;color:#c0392b;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">3–5</span>
+          <span style="background:#f9d0be;color:#9b1010;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">6+</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  `;
+
+  // ── WoW Chart ─────────────────────────────────────────────────────────
+  if (S.chart) S.chart.destroy();
+  S.chart = new Chart(document.getElementById('wowChart'), {
+    type: 'bar',
+    data: {
+      labels: wowBuckets.map(b => b.label),
+      datasets: [{ label:'Tickets', data: wowCounts,
+        backgroundColor: wowCounts.map((_,i) => i===wowCounts.length-1 ? '#E8612C' : 'rgba(232,97,44,0.6)'),
+        borderRadius:6, borderSkipped:false }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: {
+        legend: { display:false },
+        tooltip: { backgroundColor:'#1a1a1a', titleColor:'#fff', bodyColor:'#ccc', padding:10, cornerRadius:6,
+          callbacks: { label: c => ` ${c.parsed.y} tickets` } }
+      },
+      scales: {
+        x: { grid:{display:false}, border:{color:'#e4e0da'}, ticks:{font:{size:11,family:"'DM Sans',sans-serif",weight:'500'},color:'#999490'} },
+        y: { grid:{color:'rgba(0,0,0,0.04)'}, border:{display:false}, beginAtZero:true,
+             ticks:{font:{size:11},color:'#bbb6ae',padding:8} }
+      }
+    },
+    plugins: [{ afterDatasetsDraw(chart) {
+      const {ctx,data} = chart;
+      data.datasets.forEach((ds,di) => {
+        chart.getDatasetMeta(di).data.forEach((bar,i) => {
+          const v = ds.data[i]; if(!v) return;
+          ctx.fillStyle='#1a1a1a';
+          ctx.font="bold 12px 'DM Sans',sans-serif";
+          ctx.textAlign='center'; ctx.textBaseline='bottom';
+          ctx.fillText(v, bar.x, bar.y-4);
+        });
+      });
+    }}]
+  });
+}
+
+['cfgSubdomain','cfgEmail','cfgToken'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') startGen(); });
+});
+</script>
+<style>
+:root{
+  --orange:#E8612C;--orange-light:#F4845F;--orange-dim:#fdf0ea;--orange-mid:#f9d4c4;
+  --bg:#f7f5f2;--surface:#fff;--surface2:#f0ede8;
+  --header:#1a1a1a;--border:#e4e0da;--border-dark:#d0cbc3;
+  --text:#1c1c1c;--text2:#5a5450;--text3:#999490;
+  --font:'DM Sans',system-ui,sans-serif;--radius:10px;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+button{font-family:var(--font);cursor:pointer}
+input{font-family:var(--font)}
+a{color:var(--orange);text-decoration:none}
+a:hover{text-decoration:underline}
+.view{display:none}.view.active{display:block}
+
+/* HEADER */
+.hdr{background:var(--header);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.hdr-brand{display:flex;align-items:center;gap:10px}
+.hdr-logo{width:28px;height:28px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.hdr-logo svg{width:16px;height:16px}
+.hdr-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.hdr-sep{width:1px;height:18px;background:#3a3a3a;margin:0 12px}
+.hdr-subtitle{font-size:13px;color:#888}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.range-group{display:flex;gap:3px;background:#2a2a2a;border-radius:7px;padding:3px}
+.range-btn{padding:5px 14px;border:none;border-radius:5px;font-size:12px;font-weight:600;color:#888;background:transparent;transition:all .15s}
+.range-btn.active,.range-btn:hover{background:var(--orange);color:#fff}
+.hdr-reconfig{padding:6px 14px;border:1px solid #3a3a3a;border-radius:6px;font-size:12px;font-weight:500;color:#aaa;background:transparent;transition:all .15s}
+.hdr-reconfig:hover{border-color:#666;color:#fff}
+.hdr-meta{font-size:11px;color:#555;white-space:nowrap}
+
+/* CONFIG */
+.config-page{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.config-main{flex:1;display:flex;align-items:center;justify-content:center;padding:60px 24px}
+.config-card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.config-card-head{background:var(--header);padding:28px 32px 24px}
+.config-card-head h1{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.config-card-head p{font-size:13px;color:#888;line-height:1.5}
+.config-card-body{padding:28px 32px}
+.proxy-notice{background:#f0faf4;border:1px solid #a8dab5;border-left:3px solid #2d9e5f;border-radius:8px;padding:12px 14px;margin-bottom:24px}
+.proxy-notice-title{font-size:12px;font-weight:700;color:#1a5c3a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.proxy-notice-body{font-size:12px;color:#245c3a;line-height:1.6}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
+.field input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,97,44,.12)}
+.field input::placeholder{color:#bbb}
+.field-hint{font-size:11px;color:var(--text3);margin-top:5px;line-height:1.4}
+.btn-row{display:flex;gap:10px;margin-top:24px}
+.btn-test{flex:1;padding:11px 16px;border:1px solid var(--border-dark);border-radius:8px;font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);transition:all .15s}
+.btn-test:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-dim)}
+.btn-connect{flex:2;padding:11px 16px;border:none;border-radius:8px;font-size:14px;font-weight:700;color:#fff;background:var(--orange);transition:all .15s}
+.btn-connect:hover{background:var(--orange-light)}
+.conn-status{margin-top:12px;padding:10px 13px;border-radius:8px;font-size:12px;font-weight:500;display:none;align-items:center;gap:8px;line-height:1.4}
+.conn-status.ok{background:#f0faf4;border:1px solid #a8dab5;color:#2d6a4f;display:flex}
+.conn-status.err{background:#fff4f2;border:1px solid #f5c2b8;color:#c0392b;display:flex}
+.conn-status.info{background:#f0f4ff;border:1px solid #bdd0f5;color:#1a4db5;display:flex}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* LOADING */
+.loading-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg)}
+.loading-spinner{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--text2);font-weight:500}
+.loading-sub{font-size:12px;color:var(--text3);margin-top:-10px}
+.loading-bar-wrap{width:280px;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.loading-bar{height:100%;background:var(--orange);border-radius:2px;width:0%;transition:width .4s ease}
+
+/* ERROR */
+.error-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 24px}
+.error-card{max-width:560px;width:100%;background:var(--surface);border:1px solid #f5c2b8;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.error-card-head{background:#fff4f2;padding:20px 24px;border-bottom:1px solid #f5c2b8;display:flex;align-items:center;gap:12px}
+.error-icon{width:36px;height:36px;background:#fce4e0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:18px;flex-shrink:0}
+.error-card-head h2{font-size:16px;font-weight:700;color:#c0392b}
+.error-card-head p{font-size:12px;color:#aa3020;margin-top:2px}
+.error-card-body{padding:20px 24px}
+.error-raw{background:#fff4f2;border:1px solid #f5c2b8;border-radius:6px;padding:12px 14px;font-family:'Courier New',monospace;font-size:11px;color:#9a2820;white-space:pre-wrap;word-break:break-all;max-height:180px;overflow-y:auto;margin-bottom:16px}
+.btn-reconfig{width:100%;padding:11px;border:none;border-radius:8px;font-size:13px;font-weight:700;color:#fff;background:var(--orange)}
+
+/* DASHBOARD */
+.dash-page{background:var(--bg);min-height:calc(100vh - 56px)}
+.dash-body{max-width:1400px;margin:0 auto;padding:28px 32px 60px}
+.section{margin-bottom:28px}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.02em;margin-bottom:16px}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.stat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.stat-val{font-size:38px;font-weight:700;color:var(--orange);letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+.stat-unit{font-size:20px;font-weight:500;color:var(--orange-light)}
+.stat-sub{font-size:11px;color:var(--text3)}
+
+/* TABLES shared */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.tbl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tbl-card-head{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tbl-card-head h3{font-size:13px;font-weight:700;color:var(--text)}
+.tbl-total-badge{font-size:11px;font-weight:700;background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-mid);padding:3px 9px;border-radius:20px}
+
+/* WEEKLY METRICS TABLE */
+table.metrics-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.metrics-tbl thead tr{background:var(--orange)}
+table.metrics-tbl thead th{padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+table.metrics-tbl thead th:not(:first-child){text-align:right}
+table.metrics-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.metrics-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.metrics-tbl tbody tr:last-child{background:var(--orange-dim);font-weight:700}
+table.metrics-tbl tbody td{padding:9px 14px;color:var(--text);border-bottom:1px solid var(--border)}
+table.metrics-tbl tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+table.metrics-tbl tbody tr:last-child td{color:var(--orange)}
+table.metrics-tbl tfoot td{padding:8px 14px;font-size:11px;color:var(--text3);border-top:1px solid var(--border-dark)}
+.td-channel{display:flex;align-items:center;gap:7px}
+.ch-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.num-open{color:#d97706}.num-closed{color:#16a34a}.num-total{color:var(--text);font-weight:600}
+
+/* PERFORMANCE TABLE */
+table.perf-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.perf-tbl thead tr{background:var(--orange)}
+table.perf-tbl thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+table.perf-tbl thead th:not(:first-child){text-align:right}
+table.perf-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.perf-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.perf-tbl tbody tr:hover{background:var(--orange-dim)}
+table.perf-tbl tbody td{padding:10px 14px;color:var(--text);border-bottom:1px solid var(--border);vertical-align:middle}
+table.perf-tbl tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.sub-pill{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600;background:var(--orange-dim);color:var(--orange);white-space:nowrap}
+.time-val{font-weight:600;color:var(--text)}
+.time-val.fast{color:#16a34a}.time-val.med{color:#d97706}.time-val.slow{color:#c0392b}
+.count-badge{display:inline-block;min-width:28px;text-align:center;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;background:var(--surface2);color:var(--text2)}
+
+/* CHART CARD */
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+.chart-card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.chart-card-head h3{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.chart-meta{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* TOP ISSUES TABLE */
+table.issues-tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.issues-tbl thead tr{background:var(--orange)}
+table.issues-tbl thead th{padding:9px 12px;font-size:10px;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase;text-align:right;white-space:nowrap}
+table.issues-tbl thead th:first-child{text-align:left;min-width:200px}
+table.issues-tbl tbody tr:nth-child(odd){background:#fafaf9}
+table.issues-tbl tbody tr:nth-child(even){background:var(--surface)}
+table.issues-tbl tbody tr:hover{background:var(--orange-dim)}
+table.issues-tbl tbody td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+table.issues-tbl tbody td:first-child{text-align:left;font-weight:500}
+.cell-count{display:inline-block;min-width:24px;text-align:center;padding:2px 6px;border-radius:4px;font-weight:600;font-size:12px}
+.cell-0{color:var(--text3)}.cell-low{background:#fff8e6;color:#b45309}.cell-mid{background:#fde8d8;color:#c0392b}.cell-high{background:#f9d0be;color:#9b1010;font-weight:700}
+
+/* TICKET LINK */
+.tkt-link{color:var(--orange);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.tkt-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<div id="viewConfig" class="view active">
+  <div class="config-page">
+    <div class="hdr">
+      <div class="hdr-brand">
+        <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+        <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+        <span class="hdr-subtitle">CX Support Report</span>
+      </div>
+    </div>
+    <div class="config-main">
+      <div class="config-card">
+        <div class="config-card-head">
+          <h1>Connect to Zendesk</h1>
+          <p>Proxy mode — all API calls are server-side. Your token never leaves your machine.</p>
+        </div>
+        <div class="config-card-body">
+          <div class="proxy-notice">
+            <div class="proxy-notice-title">Proxy Mode Active</div>
+            <div class="proxy-notice-body">Fetches from 3 views: <strong>AI Bot</strong>, <strong>Live Chat</strong>, <strong>Architect Emails</strong>. All requests go through localhost:8080/zd-proxy.</div>
+          </div>
+          <div class="field">
+            <label>Zendesk Subdomain</label>
+            <input id="cfgSubdomain" type="text" placeholder="klaritylaw" autocomplete="off" spellcheck="false">
+            <div class="field-hint">Without .zendesk.com — e.g. <strong>klaritylaw</strong></div>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="cfgEmail" type="email" placeholder="ranjit@klarity.ai" autocomplete="off">
+            <div class="field-hint">Your Zendesk account email — no /token suffix needed</div>
+          </div>
+          <div class="field">
+            <label>API Token</label>
+            <input id="cfgToken" type="password" placeholder="Your Zendesk API token" autocomplete="off">
+          </div>
+          <div class="btn-row">
+            <button class="btn-test" onclick="testConn()">Test Connection</button>
+            <button class="btn-connect" onclick="startGen()">Connect &amp; Generate Report →</button>
+          </div>
+          <div id="cfgStatus" class="conn-status"><div class="conn-dot"></div><span id="cfgStatusText"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="viewLoading" class="view">
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+      <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+      <span class="hdr-subtitle">Fetching data…</span>
+    </div>
+  </div>
+  <div class="loading-page">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Connecting to Zendesk</div>
+    <div class="loading-sub" id="loadingSub">Please wait…</div>
+    <div class="loading-bar-wrap"><div class="loading-bar" id="loadingBar"></div></div>
+  </div>
+</div>
+
+<!-- ERROR -->
+<div id="viewError" class="view">
+  <div class="error-page">
+    <div class="error-card">
+      <div class="error-card-head">
+        <div class="error-icon">!</div>
+        <div><h2>Connection Failed</h2><p id="errTitle">Unable to reach Zendesk API</p></div>
+      </div>
+      <div class="error-card-body">
+        <div class="error-raw" id="errRaw"></div>
+        <button class="btn-reconfig" onclick="showView('viewConfig')">← Reconfigure Credentials</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="viewDash" class="view">
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-logo"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8L8 2L14 8L8 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#fff"/></svg></div>
+      <span class="hdr-name">Klarity</span><div class="hdr-sep"></div>
+      <span class="hdr-subtitle">CX Support Report</span>
+    </div>
+    <div class="hdr-right">
+      <div class="range-group">
+        <button class="range-btn" data-days="7"  onclick="changeRange(7)">7d</button>
+        <button class="range-btn active" data-days="14" onclick="changeRange(14)">14d</button>
+        <button class="range-btn" data-days="30" onclick="changeRange(30)">30d</button>
+      </div>
+      <span class="hdr-meta" id="hdrMeta"></span>
+      <button class="hdr-reconfig" onclick="showView('viewConfig')">Reconfigure</button>
+    </div>
+  </div>
+  <div class="dash-page"><div class="dash-body" id="dashBody"></div></div>
+</div>
+
+<script>
+'use strict';
+
+// ── State ──────────────────────────────────────────
+const S = { days: 14, allTickets: [], subdomain: '', chart: null };
+
+// Zendesk view IDs
+const VIEWS = {
+  ai_bot:    '25251640968348',
+  live_chat: '23607369574812',
+  architect: '24101684048412',
+};
+
+// Klarity internal domains
+const KLARITY_DOMAINS = ['klarity.ai', 'klaritylaw.com'];
+const FAILED_OPS_EMAIL = 'architect@klarity.ai';
+
+// ── Utils ──────────────────────────────────────────
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setStatus(type, msg) {
+  const el = document.getElementById('cfgStatus');
+  el.className = 'conn-status ' + type;
+  document.getElementById('cfgStatusText').textContent = msg;
+}
+function setLoad(t, s, p) {
+  document.getElementById('loadingText').textContent = t;
+  document.getElementById('loadingSub').textContent = s;
+  document.getElementById('loadingBar').style.width = p + '%';
+}
+function getCreds() {
+  return {
+    subdomain: document.getElementById('cfgSubdomain').value.trim().replace(/\.zendesk\.com.*$/, ''),
+    email:     document.getElementById('cfgEmail').value.trim(),
+    token:     document.getElementById('cfgToken').value.trim(),
+  };
+}
+async function saveCreds() {
+  const c = getCreds();
+  await fetch('/set-creds', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(c) });
+  S.subdomain = c.subdomain;
+}
+async function proxyGet(path) {
+  const r = await fetch('/zd-proxy?path=' + encodeURIComponent(path));
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.proxy_error || d.description || d.error || 'HTTP ' + r.status);
+  return d;
+}
+
+// ── Test / Connect ─────────────────────────────────
+async function testConn() {
+  const c = getCreds();
+  if (!c.subdomain || !c.email || !c.token) { setStatus('err', 'Fill in all three fields.'); return; }
+  setStatus('info', 'Testing connection via proxy…');
+  try {
+    await saveCreds();
+    const d = await proxyGet('/api/v2/tickets/count.json');
+    setStatus('ok', `✓ Connected — ${Number(d.count?.value ?? 0).toLocaleString()} total tickets in account`);
+  } catch (e) { setStatus('err', e.message); }
+}
+async function startGen() {
+  const c = getCreds();
+  if (!c.subdomain || !c.email || !c.token) { setStatus('err', 'Fill in all three fields.'); return; }
+  showView('viewLoading');
+  try {
+    await saveCreds();
+    await fetchAllViews();
+    renderDash();
+    showView('viewDash');
+  } catch (e) {
+    document.getElementById('errTitle').textContent = e.message.slice(0, 120);
+    document.getElementById('errRaw').textContent = e.stack || e.message;
+    showView('viewError');
+  }
+}
+async function changeRange(days) {
+  S.days = days;
+  document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', +b.dataset.days === days));
+  // No re-fetch needed — filter client-side from allTickets
+  renderDash();
+}
+
+// ── Fetch from 3 views ─────────────────────────────
+async function fetchAllViews() {
+  S.allTickets = [];
+  const entries = Object.entries(VIEWS);
+  for (let vi = 0; vi < entries.length; vi++) {
+    const [viewKey, viewId] = entries[vi];
+    let path = `/api/v2/views/${viewId}/tickets.json?per_page=100`;
+    let page = 1;
+    setLoad(`Fetching ${viewKey.replace('_', ' ')} view (${S.allTickets.length} tickets so far)`, `View ${vi+1} of ${entries.length} · Page ${page}`, 10 + vi * 28);
+    while (path) {
+      const d = await proxyGet(path);
+      const tickets = (d.tickets || []).map(t => ({ ...t, _view: viewKey }));
+      S.allTickets = S.allTickets.concat(tickets);
+      if (d.next_page) {
+        try { const u = new URL(d.next_page); path = u.pathname + u.search; }
+        catch (_) { path = null; }
+        page++;
+        setLoad(`Fetching ${viewKey.replace('_', ' ')} view (${S.allTickets.length} tickets so far)`, `View ${vi+1} of ${entries.length} · Page ${page}`, Math.min(90, 10 + vi * 28 + page * 2));
+      } else {
+        path = null;
+      }
+    }
+  }
+  setLoad('Processing data', `${S.allTickets.length} tickets loaded across 3 views`, 97);
+  await new Promise(r => setTimeout(r, 200));
+}
+
+// ── Ticket logic ───────────────────────────────────
+
+// Is a ticket from Klarity internal domain?
+function isKlarityEmail(email) {
+  if (!email) return false;
+  const domain = email.split('@')[1]?.toLowerCase() || '';
+  return KLARITY_DOMAINS.some(d => domain.endsWith(d));
+}
+
+// Get requester email from ticket
+function reqEmail(t) {
+  return (t.via?.source?.from?.address || t.requester?.email || '').toLowerCase();
+}
+
+// Is this a Failed Ops ticket?
+// Subject starts with "Error running operation" AND requester = architect@klarity.ai
+function isFailedOps(t) {
+  const subj = (t.subject || '').toLowerCase();
+  const email = reqEmail(t);
+  return subj.startsWith('error running operation') && email === FAILED_OPS_EMAIL;
+}
+
+// Is this an internal ticket?
+// Channel = API + klarity domain requester (Request Hub)
+// OR subject contains "work request" / "has placed a work request"
+function isInternal(t) {
+  const subj = (t.subject || '').toLowerCase();
+  const ch   = (t.via?.channel || '').toLowerCase();
+  const email = reqEmail(t);
+  const tags  = (t.tags || []).join(' ').toLowerCase();
+
+  if (tags.includes('internal')) return true;
+  if (/work request|has placed a work request/i.test(subj)) return true;
+  // API channel + klarity domain = internal via Request Hub
+  if (ch === 'api' && isKlarityEmail(email)) return true;
+  return false;
+}
+
+// Which channel bucket for customer-raised tickets
+function custChannel(t) {
+  const view = t._view;
+  if (view === 'ai_bot')    return 'AI Bot';
+  if (view === 'live_chat') return 'Live Chat';
+  // architect view: email/other
+  if (isFailedOps(t)) return 'Failed Ops';
+  return 'Email';
+}
+
+// Internal channel
+function intChannel(t) {
+  const ch = (t.via?.channel || '').toLowerCase();
+  if (ch === 'api') return 'Request Hub';
+  if (t._view === 'ai_bot') return 'AI Bot';
+  return 'Email';
+}
+
+// ── Category / Sub-issue ───────────────────────────
+const SUB_ISSUES = [
+  { n: 'Architect Run Failure',        re: /^error running operation|architect.*(run|fail)|run failure/i },
+  { n: 'Unable to Login',              re: /unable to (log.?in|access|sign.?in)|login error|access issue|sso.*error/i },
+  { n: 'Token / Time Limits',          re: /token.*limit|time limit|update.*ai.*limit/i },
+  { n: 'Concurrent Op Failure',        re: /concurrent|simultaneous.*op|multiple.*run/i },
+  { n: 'Timeouts & Flow Errors',       re: /timeout|flow run error|timed out|operation.*timeout/i },
+  { n: 'Screenshot / Image Errors',    re: /screenshot|image.*(placement|extract|error)/i },
+  { n: 'AI Editor / Companion',        re: /ai (editor|companion)|companion.*(limit|incor)/i },
+  { n: 'Endless Login Loop',           re: /loop|auto.?logout|login.*loop/i },
+  { n: 'Backend Maintenance',          re: /backend.*maintenance/i },
+  { n: 'Feedback',                     re: /^feedback|conversation with|feature request/i },
+];
+
+function subIssue(t) {
+  const s = (t.subject || '') + ' ' + (t.tags || []).join(' ');
+  for (const si of SUB_ISSUES) if (si.re.test(s)) return si.n;
+  return 'Others';
+}
+
+// ── Resolution time ────────────────────────────────
+function resHours(t) {
+  if (!t.created_at) return null;
+  const c = new Date(t.created_at).getTime();
+  let r = null;
+  if (t.solved_at) r = new Date(t.solved_at).getTime();
+  else if ((t.status === 'closed' || t.status === 'solved') && t.updated_at)
+    r = new Date(t.updated_at).getTime();
+  if (!r) return null;
+  const h = (r - c) / 3600000;
+  return h > 0 ? h : null;
+}
+
+const medianOf = a => { if (!a.length) return null; const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+const avgOf    = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const p90Of    = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.min(Math.floor(s.length*.9),s.length-1)]; };
+
+function fmtH(v) {
+  if (v === null || isNaN(v)) return '—';
+  if (v < 1)  return Math.round(v * 60) + 'm';
+  if (v < 24) return v.toFixed(1) + 'h';
+  return (v / 24).toFixed(1) + 'd';
+}
+function tCls(v) { return v===null?'':v<4?'fast':v<48?'med':'slow'; }
+
+// ── Week buckets — Monday-start ISO weeks ─────────
+function mondayOf(d) {
+  // Returns midnight Monday of the week containing d
+  const dt = new Date(d);
+  dt.setHours(0,0,0,0);
+  const day = dt.getDay(); // 0=Sun
+  const diff = (day === 0) ? -6 : 1 - day;
+  dt.setDate(dt.getDate() + diff);
+  return dt;
+}
+
+function getWeekBuckets(days) {
+  // Build complete Mon-Sun week buckets covering the last `days` days
+  const now = new Date();
+  const since = new Date(now);
+  since.setDate(since.getDate() - days);
+
+  // Find the Monday of the week containing `since`
+  let weekStart = mondayOf(since);
+  const buckets = [];
+
+  while (weekStart <= now) {
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekEnd.getDate() + 7);
+    buckets.push({
+      start: new Date(weekStart),
+      end:   weekEnd,
+      label: `Wk of ${weekStart.toLocaleDateString('en-US', {month:'short', day:'numeric'})}`,
+    });
+    weekStart = new Date(weekEnd);
+  }
+  return buckets;
+}
+
+// ── Ticket URL ─────────────────────────────────────
+function tktUrl(t) {
+  return `https://${S.subdomain}.zendesk.com/agent/tickets/${t.id}`;
+}
+function tktLink(t) {
+  return `<a class="tkt-link" href="${tktUrl(t)}" target="_blank" rel="noopener">#${t.id}</a>`;
+}
+
+// ── RENDER ─────────────────────────────────────────
+function renderDash() {
+  const now = new Date();
+  const since = new Date(now);
+  since.setDate(since.getDate() - S.days);
+
+  // Filter allTickets to selected date range
+  const T = S.allTickets.filter(t => {
+    const d = new Date(t.created_at);
+    return d >= since && d <= now;
+  });
+
+  // Header meta
+  const fmt = d => d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  document.getElementById('hdrMeta').textContent = `${fmt(since)} – ${fmt(now)}  ·  ${T.length} tickets`;
+
+  // §1 Stat cards
+  const open    = T.filter(t => t.status === 'open' || t.status === 'new');
+  const solved  = T.filter(t => t.status === 'solved' || t.status === 'closed');
+  const pending = T.filter(t => t.status === 'pending');
+  const rr      = T.length ? Math.round(solved.length / T.length * 100) : 0;
+
+  // §2 Channel breakdown
+  const custT = T.filter(t => !isInternal(t) && !isFailedOps(t));
+  const intT  = T.filter(t => isInternal(t));
+  const fopsT = T.filter(t => isFailedOps(t));
+
+  const CUST_CH = ['AI Bot', 'Live Chat', 'Email', 'Failed Ops'];
+  const INT_CH  = ['Request Hub', 'AI Bot', 'Email'];
+
+  const CH_COLORS = {
+    'AI Bot':      '#6366f1',
+    'Live Chat':   '#0ea5e9',
+    'Email':       '#10b981',
+    'Request Hub': '#f59e0b',
+    'Failed Ops':  '#ef4444',
+  };
+
+  function custRow(ch) {
+    const tickets = ch === 'Failed Ops'
+      ? fopsT
+      : custT.filter(t => custChannel(t) === ch);
+    return {
+      ch,
+      o:   tickets.filter(t => t.status === 'open' || t.status === 'new').length,
+      cl:  tickets.filter(t => t.status === 'closed' || t.status === 'solved').length,
+      tot: tickets.length,
+      tickets,
+    };
+  }
+  function intRow(ch) {
+    const tickets = intT.filter(t => intChannel(t) === ch);
+    return {
+      ch,
+      o:   tickets.filter(t => t.status === 'open' || t.status === 'new').length,
+      cl:  tickets.filter(t => t.status === 'closed' || t.status === 'solved').length,
+      tot: tickets.length,
+      tickets,
+    };
+  }
+
+  const cRows = CUST_CH.map(custRow);
+  const iRows = INT_CH.map(intRow);
+  const cTot  = { o: cRows.reduce((a,r)=>a+r.o,0), cl: cRows.reduce((a,r)=>a+r.cl,0), tot: cRows.reduce((a,r)=>a+r.tot,0) };
+  const iTot  = { o: iRows.reduce((a,r)=>a+r.o,0), cl: iRows.reduce((a,r)=>a+r.cl,0), tot: iRows.reduce((a,r)=>a+r.tot,0) };
+
+  // §3 Support performance — always last 4 calendar weeks
+  const fourWeeksAgo = mondayOf(new Date(now.getTime() - 28 * 86400000));
+  const perfT = S.allTickets.filter(t => new Date(t.created_at) >= fourWeeksAgo);
+  const siMap = {};
+  perfT.forEach(t => { const k = subIssue(t); (siMap[k] = siMap[k] || []).push(t); });
+  const perfRows = Object.entries(siMap).map(([k, list]) => {
+    const times = list.map(t => resHours(t)).filter(v => v !== null);
+    return { k, n: list.length, med: medianOf(times), avg: avgOf(times), p90: p90Of(times), tickets: list };
+  }).sort((a, b) => b.n - a.n);
+
+  // §4 WoW chart — week buckets for selected range
+  const wkBuckets = getWeekBuckets(S.days);
+  const wowCounts = wkBuckets.map(b => T.filter(t => {
+    const d = new Date(t.created_at);
+    return d >= b.start && d < b.end;
+  }).length);
+
+  // §5 Top issues — last 4 weeks, columns = weeks
+  const topBuckets = getWeekBuckets(28); // fixed 4 weeks
+  const allSI = [...new Set(S.allTickets.filter(t => new Date(t.created_at) >= fourWeeksAgo).map(t => subIssue(t)))];
+  const issueMatrix = allSI.map(si => ({
+    si,
+    tot: perfT.filter(t => subIssue(t) === si).length,
+    wk:  topBuckets.map(b => perfT.filter(t => {
+      const d = new Date(t.created_at);
+      return subIssue(t) === si && d >= b.start && d < b.end;
+    }).length),
+    tickets: perfT.filter(t => subIssue(t) === si),
+  })).sort((a, b) => b.tot - a.tot);
+
+  // ── Helper renderers ──
+  const sc = (lbl, val, unit, sub) => `
+    <div class="stat-card">
+      <div class="stat-label">${lbl}</div>
+      <div class="stat-val">${val}${unit ? `<span class="stat-unit">${unit}</span>` : ''}</div>
+      <div class="stat-sub">${sub}</div>
+    </div>`;
+
+  const chRow = (r, isLast) => `
+    <tr${isLast ? ' style="background:var(--orange-dim);font-weight:700"' : ''}>
+      <td><div class="td-channel"><div class="ch-dot" style="background:${CH_COLORS[r.ch]||'#999'}"></div>${r.ch}</div></td>
+      <td class="num-open">${r.o}</td>
+      <td class="num-closed">${r.cl}</td>
+      <td class="num-total">${r.tot}</td>
+    </tr>`;
+
+  const totRow = t => `<tr style="background:var(--orange-dim);font-weight:700">
+    <td>TOTAL</td><td class="num-open">${t.o}</td><td class="num-closed">${t.cl}</td><td class="num-total">${t.tot}</td>
+  </tr>`;
+
+  // ── Build HTML ──
+  document.getElementById('dashBody').innerHTML = `
+
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <div class="section-title">Support Summary — Last ${S.days} days</div>
+    <div class="stats-grid">
+      ${sc('Tickets Received', T.length, '', `${fmt(since)} – today`)}
+      ${sc('Open', open.length, '', pending.length + ' pending')}
+      ${sc('Solved / Closed', solved.length, '', 'of ' + T.length + ' received')}
+      ${sc('Resolution Rate', rr, '%', solved.length + ' resolved')}
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Ticket Breakdown</div>
+    <div class="section-title">Weekly Metrics by Channel</div>
+    <div class="two-col">
+
+      <div class="tbl-card">
+        <div class="tbl-card-head"><h3>Customer Raised Tickets</h3><span class="tbl-total-badge">${cTot.tot} total</span></div>
+        <table class="metrics-tbl">
+          <thead><tr><th>Channel</th><th>Open</th><th>Closed</th><th>Total</th></tr></thead>
+          <tbody>
+            ${cRows.map(r => chRow(r, false)).join('')}
+            ${totRow(cTot)}
+          </tbody>
+          <tfoot><tr><td colspan="4">View-based: AI Bot view · Live Chat view · Architect view (Email + Failed Ops)</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="tbl-card">
+        <div class="tbl-card-head"><h3>Internal Teams</h3><span class="tbl-total-badge">${iTot.tot} total</span></div>
+        <table class="metrics-tbl">
+          <thead><tr><th>Channel</th><th>Open</th><th>Closed</th><th>Total</th></tr></thead>
+          <tbody>
+            ${iRows.map(r => chRow(r, false)).join('')}
+            ${totRow(iTot)}
+          </tbody>
+          <tfoot><tr><td colspan="4">Request Hub = API channel + Klarity domain · Internal tag · "work request" subject</td></tr></tfoot>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Performance — Last 4 Weeks</div>
+    <div class="section-title">Support Performance by Sub Issue Type</div>
+    <div class="tbl-card">
+      <div class="tbl-card-head">
+        <h3>Resolution Time by Sub Issue</h3>
+        <span class="tbl-total-badge">${perfT.length} tickets · ${perfRows.length} sub-issues · ${fourWeeksAgo.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – today</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="perf-tbl">
+          <thead><tr>
+            <th style="min-width:220px">Sub Issue Type</th>
+            <th>Ticket Count</th>
+            <th>Median Hours</th>
+            <th>Average Hours</th>
+            <th>P90 Hours</th>
+          </tr></thead>
+          <tbody>
+            ${perfRows.map(r => `
+              <tr>
+                <td><span class="sub-pill">${r.k}</span></td>
+                <td><span class="count-badge">${r.n}</span></td>
+                <td><span class="time-val ${tCls(r.med)}">${fmtH(r.med)}</span></td>
+                <td><span class="time-val ${tCls(r.avg)}">${fmtH(r.avg)}</span></td>
+                <td><span class="time-val ${tCls(r.p90)}">${fmtH(r.p90)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--border)">
+        <span style="font-size:11px;color:var(--text3)">
+          Resolution = solved_at − created_at (or updated_at for closed). &nbsp;
+          Always calculated from last 4 full weeks regardless of date range selector. &nbsp;
+          🟢 &lt;4h &nbsp; 🟡 4–48h &nbsp; 🔴 &gt;48h
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Trends</div>
+    <div class="section-title">Week-over-Week Ticket Volume</div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <div>
+          <h3>Tickets per Week (Mon–Sun)</h3>
+          <div class="chart-meta">${S.days}-day range · ${wkBuckets.length} week${wkBuckets.length!==1?'s':''} · ${T.length} tickets</div>
+        </div>
+      </div>
+      <div style="position:relative;height:260px"><canvas id="wowChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Issue Intelligence — Last 4 Weeks</div>
+    <div class="section-title">Top Issues by Week</div>
+    <div class="tbl-card">
+      <div class="tbl-card-head">
+        <h3>Sub Issue Type × Week (Mon–Sun)</h3>
+        <span class="tbl-total-badge">${issueMatrix.length} issue types · ${topBuckets.length} weeks</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="issues-tbl">
+          <thead><tr>
+            <th>Sub Issue Type</th>
+            ${topBuckets.map(b => `<th>${b.label.replace('Wk of ','')}<br><span style="font-weight:400;font-size:9px;opacity:.8">Mon</span></th>`).join('')}
+            <th>Total</th>
+          </tr></thead>
+          <tbody>
+            ${issueMatrix.map(row => `
+              <tr>
+                <td>${row.si}</td>
+                ${row.wk.map(n => `<td><span class="cell-count ${n===0?'cell-0':n<=2?'cell-low':n<=5?'cell-mid':'cell-high'}">${n||'—'}</span></td>`).join('')}
+                <td><strong>${row.tot}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--border)">
+        <span style="font-size:11px;color:var(--text3)">
+          Fixed 4-week view (always last 4 Mon–Sun weeks). &nbsp;
+          <span style="background:#fff8e6;color:#b45309;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">1–2</span>
+          <span style="background:#fde8d8;color:#c0392b;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">3–5</span>
+          <span style="background:#f9d0be;color:#9b1010;border-radius:4px;padding:1px 6px;font-size:10px;margin:0 2px">6+</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  `;
+
+  // Draw WoW chart
+  if (S.chart) S.chart.destroy();
+  S.chart = new Chart(document.getElementById('wowChart'), {
+    type: 'bar',
+    data: {
+      labels: wkBuckets.map(b => b.label),
+      datasets: [{ label:'Tickets', data: wowCounts,
+        backgroundColor: wowCounts.map((_,i) => i===wowCounts.length-1 ? '#E8612C' : 'rgba(232,97,44,0.6)'),
+        borderRadius: 6, borderSkipped: false }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor:'#1a1a1a', titleColor:'#fff', bodyColor:'#ccc', padding:10, cornerRadius:6,
+          callbacks: { label: c => ` ${c.parsed.y} tickets` } }
+      },
+      scales: {
+        x: { grid:{display:false}, border:{color:'#e4e0da'}, ticks:{font:{size:11,family:"'DM Sans',sans-serif",weight:'500'},color:'#999490'} },
+        y: { grid:{color:'rgba(0,0,0,0.04)'}, border:{display:false}, beginAtZero:true,
+             ticks:{font:{size:11},color:'#bbb6ae',padding:8} }
+      }
+    },
+    plugins: [{ afterDatasetsDraw(chart) {
+      const {ctx, data} = chart;
+      data.datasets.forEach((ds, di) => {
+        chart.getDatasetMeta(di).data.forEach((bar, i) => {
+          const v = ds.data[i]; if (!v) return;
+          ctx.fillStyle = '#1a1a1a';
+          ctx.font = "bold 12px 'DM Sans',sans-serif";
+          ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+          ctx.fillText(v, bar.x, bar.y - 4);
+        });
+      });
+    }}]
+  });
+}
+
+// ── Enter key on config inputs ──────────────────────
+['cfgSubdomain','cfgEmail','cfgToken'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') startGen(); });
+});
+</script>
+</body>
+</html>
